@@ -1,4 +1,4 @@
-export const PROJECT_FILTERS = ["All", "New", "Paytm", "IndiaMART", "Agentic AI", "Personal"];
+
 
 const GH = "https://github.com/1xlblaze/";
 

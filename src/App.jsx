@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { Seo } from "./components/Seo.jsx";
 import { SITE, RESUME_PDF } from "./data/site.js";
-import { projects, PROJECT_FILTERS } from "./data/projects.js";
+import { projects } from "./data/projects.js";
 import { jobs, awards, publications } from "./data/experience.js";
 import { skillGroups } from "./data/skills.js";
 
 const NAV = [
   ["work", "Work"],
+  ["projects", "Projects"],
   ["experience", "Experience"],
   ["skills", "Skills"],
   ["recognition", "Recognition"],
@@ -132,11 +133,11 @@ function SectionHead({ id, kicker, title, intro }) {
   );
 }
 
-function Project({ p, i }) {
+function Project({ p, i, card }) {
   const stack = Object.values(p.stackGroups || {}).flat().slice(0, 7);
   const hasDetail = p.problem || p.approach || p.tradeoffs?.length || p.snippet;
   return (
-    <article className="proj reveal">
+    <article className={`${card ? "pcard" : "proj"} reveal`}>
       <div className="proj-meta">
         <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
         <span>{p.label}</span>
@@ -216,25 +217,37 @@ function Project({ p, i }) {
   );
 }
 
+const isPersonal = (p) => p.filter.includes("Personal");
+const COMPANY_FILTERS = ["All", "Paytm", "IndiaMART", "Agentic AI"];
+
 function Work() {
   const [filter, setFilter] = useState("All");
   const [expanded, setExpanded] = useState(false);
-  const LIMIT = 6;
-  const list = useMemo(
-    () => (filter === "All" ? projects : projects.filter((p) => p.filter.includes(filter))),
-    [filter]
-  );
+  const LIMIT = 4;
+  const list = useMemo(() => {
+    const company = projects.filter((p) => !isPersonal(p));
+    return filter === "All" ? company : company.filter((p) => p.filter.includes(filter));
+  }, [filter]);
   return (
     <section className="section wrap">
       <SectionHead
         id="work"
-        kicker="Selected work"
-        title="Systems I've designed and shipped"
-        intro="Production systems from Paytm and IndiaMART, plus recent personal builds with live demos. Open a case study for the problem, the design, and the trade-offs."
+        kicker="Professional work"
+        title="Systems I've built at Paytm & IndiaMART"
+        intro="Production systems running at company scale. Open a case study for the problem, the design, and the trade-offs. Internal names and details are kept at pattern level."
       />
-      <div className="filters reveal" role="tablist" aria-label="Filter projects">
-        {PROJECT_FILTERS.map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? "on" : ""} onClick={() => { setFilter(f); setExpanded(false); }}>
+      <div className="filters reveal" role="tablist" aria-label="Filter professional projects">
+        {COMPANY_FILTERS.map((f) => (
+          <button
+            key={f}
+            role="tab"
+            aria-selected={filter === f}
+            className={filter === f ? "on" : ""}
+            onClick={() => {
+              setFilter(f);
+              setExpanded(false);
+            }}
+          >
             {f}
           </button>
         ))}
@@ -258,6 +271,25 @@ function Work() {
           </button>
         </div>
       )}
+    </section>
+  );
+}
+
+function PersonalProjects() {
+  const list = projects.filter(isPersonal);
+  return (
+    <section className="section wrap">
+      <SectionHead
+        id="projects"
+        kicker="Personal projects"
+        title="Products I've built on my own"
+        intro="Side projects I designed, built and shipped myself, end to end. Most are live, so try the demos."
+      />
+      <div className="cards">
+        {list.map((p, i) => (
+          <Project key={p.id} p={p} i={i} card />
+        ))}
+      </div>
     </section>
   );
 }
@@ -420,6 +452,7 @@ export default function App() {
       <main>
         <Hero />
         <Work />
+        <PersonalProjects />
         <Experience />
         <Skills />
         <Recognition />

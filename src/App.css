@@ -812,3 +812,50 @@ h2 em {
   display: flex;
   justify-content: center;
 }
+
+/* personal project cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(126, 224, 181, 0.05), transparent 40%), var(--bg-2);
+  transition: border-color 0.25s, transform 0.25s;
+}
+.pcard:hover {
+  border-color: rgba(126, 224, 181, 0.35);
+  transform: translateY(-2px);
+}
+.pcard:first-child {
+  grid-column: 1 / -1;
+}
+.pcard .proj-meta {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pcard .proj-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: none;
+}
+.pcard .proj-links {
+  margin-top: auto;
+  padding-top: 22px;
+}
+@media (max-width: 880px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .pcard {
+    padding: 22px;
+  }
+}
