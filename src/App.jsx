@@ -140,6 +140,7 @@ function Project({ p, i }) {
       <div className="proj-meta">
         <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
         <span>{p.label}</span>
+        {p.isNew && <span className="badge">New</span>}
       </div>
       <div className="proj-body">
         <h3>{p.title}</h3>
@@ -155,6 +156,20 @@ function Project({ p, i }) {
             <li key={s}>{s}</li>
           ))}
         </ul>
+        {(p.demo || p.repo) && (
+          <div className="proj-links">
+            {p.demo && (
+              <a className="btn btn-sm btn-primary" href={p.demo} target="_blank" rel="noreferrer">
+                Live demo <Arrow />
+              </a>
+            )}
+            {p.repo && (
+              <a className="btn btn-sm" href={p.repo} target="_blank" rel="noreferrer">
+                View code
+              </a>
+            )}
+          </div>
+        )}
         {hasDetail && (
           <details className="case">
             <summary>
@@ -213,7 +228,7 @@ function Work() {
         id="work"
         kicker="Selected work"
         title="Systems I've designed and shipped"
-        intro="Production systems from Paytm and IndiaMART, plus a few personal builds. Each one has a short case study with the problem, the design, and the trade-offs."
+        intro="Production systems from Paytm and IndiaMART, plus recent personal builds with live demos. Open a case study for the problem, the design, and the trade-offs."
       />
       <div className="filters reveal" role="tablist" aria-label="Filter projects">
         {PROJECT_FILTERS.map((f) => (

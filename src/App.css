@@ -784,3 +784,26 @@ h2 em {
     justify-content: center;
   }
 }
+
+.badge {
+  align-self: flex-start;
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.proj-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.proj-links + .case {
+  margin-top: 18px;
+}
+.btn-sm.btn-primary {
+  color: var(--bg);
+}

@@ -1,6 +1,118 @@
-export const PROJECT_FILTERS = ["All", "Paytm", "IndiaMART", "Agentic AI", "Personal"];
+export const PROJECT_FILTERS = ["All", "New", "Paytm", "IndiaMART", "Agentic AI", "Personal"];
+
+const GH = "https://github.com/1xlblaze/";
 
 export const projects = [
+  {
+    id: "agentguard",
+    filter: ["New", "Personal", "Agentic AI"],
+    isNew: true,
+    label: "Personal · 2026",
+    title: "AgentGuard — Control Plane for AI Coding Agents",
+    kicker: "Give agents autonomy without giving up production safety",
+    summary:
+      "Every pull request an AI agent opens is analysed for blast radius and risk, fixed in a sandboxed agent loop, verified with evidence, preview-deployed, and only auto-shipped when policy allows — with an immutable certificate for each release.",
+    impact: [
+      "Go API + worker + analyzer services, Postgres + Redis, Next.js console",
+      "Deterministic risk analysis first; the LLM only advises, policy decides",
+      "Signed GitHub webhooks with delivery idempotency",
+    ],
+    approach:
+      "A GitHub webhook creates an analysis job. The worker builds a dependency graph to score blast radius, adds LLM advisory findings, runs a sandboxed fix loop, collects verification evidence, then a policy engine chooses block / preview / auto-deploy and issues a certificate.",
+    stackGroups: { Backend: ["Go", "PostgreSQL", "Redis"], Web: ["Next.js"], Infra: ["Docker", "Supabase", "Vercel"] },
+    demo: "https://agentguard-web.vercel.app",
+    repo: GH + "Agnet",
+  },
+  {
+    id: "gofoundry",
+    filter: ["New", "Personal"],
+    isNew: true,
+    label: "Personal · 2026",
+    title: "GoFoundry — Interactive Go Learning Platform",
+    kicker: "Hear → Etch → Anchor → Temper",
+    summary:
+      "A platform for learning Go and preparing for interviews: DSA, internals, LLD and HLD in idiomatic Go, with diagrams, quizzes and a 4-gate code diagnostic that streams results live.",
+    impact: [
+      "Every submission runs unit tests, the race detector, goroutine-leak checks and an allocation audit",
+      "Results stream to the browser over SSE from a sandboxed Go worker",
+      "Google / Keycloak sign-in, Stripe checkout, Playwright E2E, Sentry",
+    ],
+    stackGroups: { Web: ["Next.js", "TypeScript"], Backend: ["Go", "PostgreSQL", "Redis"], Ops: ["Docker", "Vercel"] },
+    demo: "https://gofoundry-seven.vercel.app",
+    repo: GH + "gofoundry",
+  },
+  {
+    id: "jobwire",
+    filter: ["New", "Personal", "Agentic AI"],
+    isNew: true,
+    label: "Personal · 2026",
+    title: "Jobwire — Job Feed & Screening Copilot",
+    kicker: "Find the right roles, draft answers, apply yourself",
+    summary:
+      "Pulls public job feeds (plus cookie-free LinkedIn / Naukri sources) into Supabase on a daily cron, ranks matching roles, and drafts screening-question answers — deliberately with no logins and no auto-apply.",
+    impact: [
+      "Python collectors + Next.js web desk on Vercel with a daily cron",
+      "Screening-answer copilot grounded in your résumé",
+      "Chrome helper suggests answers on ATS forms but never submits",
+    ],
+    stackGroups: { Data: ["Python", "Supabase"], Web: ["Next.js"], Extras: ["Apify", "Chrome extension"] },
+    demo: "https://jobwire.vercel.app",
+    repo: GH + "jobwire",
+  },
+  {
+    id: "campus-clash",
+    filter: ["New", "Personal"],
+    isNew: true,
+    label: "Personal · 2026",
+    title: "Campus Clash — Mobile Board-Game Hub",
+    kicker: "Play anywhere. Challenge everyone.",
+    summary:
+      "Ludo, Snakes & Ladders and Campus Monopoly in the browser — play against the CPU instantly with no signup, then challenge friends and climb campus leaderboards.",
+    impact: [
+      "Scores verified on the server via Supabase RPC + row-level security",
+      "Guest play first; accounts link earlier rounds after sign-in",
+      "Mobile-first UI built for repeat play",
+    ],
+    stackGroups: { Web: ["Next.js", "TypeScript", "Tailwind"], Backend: ["Supabase", "PostgreSQL"] },
+    demo: "https://campus-clash-five.vercel.app",
+    repo: GH + "Campus-Clash",
+  },
+  {
+    id: "aviora",
+    filter: ["New", "Personal"],
+    isNew: true,
+    label: "Personal · 2026",
+    title: "Aviora — Demi-Fine Jewellery Storefront",
+    kicker: "Editorial D2C e-commerce, live on a custom domain",
+    summary:
+      "A gallery-style storefront for 925 silver demi-fine jewellery: parallax hero, filterable atelier, cinematic product pages, cart drawer and an Indian checkout flow with COD and UPI offers.",
+    impact: [
+      "Prisma data model with seeded catalogue and API routes",
+      "Resilient image system with generated fallbacks",
+      "Deployed on Vercel at asilverchapter.com",
+    ],
+    stackGroups: { Web: ["React 19", "Next.js", "Tailwind", "Framer Motion"], Data: ["Prisma", "PostgreSQL"] },
+    demo: "https://asilverchapter.com",
+    repo: GH + "aviora-jewellers",
+  },
+  {
+    id: "beltforge",
+    filter: ["New", "Personal"],
+    isNew: true,
+    label: "Personal · 2026",
+    title: "BeltForge Export — B2B Wholesale with 3D Viewer",
+    kicker: "Export ordering with landed-cost quotes",
+    summary:
+      "A wholesale store for international belt buyers, with an explodable 3D product viewer, minimum-order-quantity cart, landed-cost quotes from a Go service, and inquiry-based checkout.",
+    impact: [
+      "Interactive exploded 3D view built with React Three Fiber",
+      "Go export-quote service for duties, freight and landed cost",
+      "MOQ-aware cart and inquiry checkout",
+    ],
+    stackGroups: { Web: ["Next.js", "React Three Fiber", "shadcn/ui"], Backend: ["Go", "Supabase"] },
+    demo: "https://workspace-rust-xi-72.vercel.app",
+    repo: GH + "beltforge-export",
+  },
   {
     id: "nexus",
     num: "01",
@@ -541,6 +653,7 @@ rows, err := pool.Query(ctx, displaySQL, userID)`,
       "Nearby search with PostGIS",
       "Clean FE / BFF / Go / Supabase split",
     ],
+    demo: "https://gigsetu.vercel.app",
     tradeoffs: [
       {
         q: "Why BFF between Next.js and Go?",
