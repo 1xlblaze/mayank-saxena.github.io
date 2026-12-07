@@ -14,8 +14,8 @@ export default defineConfig({
         name: "Mayank Saxena — Senior Software Engineer",
         short_name: "Mayank Saxena",
         description: "Distributed systems, backend architecture, and agentic AI.",
-        theme_color: "#070b10",
-        background_color: "#070b10",
+        theme_color: "#0b0c0e",
+        background_color: "#0b0c0e",
         display: "standalone",
         start_url: "/mayank-saxena.github.io/",
         scope: "/mayank-saxena.github.io/",
@@ -29,17 +29,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          three: ["three", "@react-three/fiber"],
-          charts: ["chart.js", "react-chartjs-2"],
-          motion: ["framer-motion"],
-        },
-      },
-    },
-  },
   server: {
     watch: { usePolling: true, interval: 100 },
   },

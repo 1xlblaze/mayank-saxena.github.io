@@ -11,20 +11,13 @@
     "deploy": "gh-pages -d dist --dotfiles"
   },
   "dependencies": {
-    "@react-three/fiber": "^9.7.0",
     "@vitejs/plugin-react": "^4.6.0",
-    "chart.js": "^4.5.1",
     "compression": "^1.8.0",
     "express": "^5.0.1",
-    "framer-motion": "^13.1.1",
-    "lucide-react": "^1.35.0",
     "react": "^19.1.0",
-    "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.1.0",
     "react-helmet-async": "^3.0.0",
-    "react-hot-toast": "^2.6.0",
-    "sirv": "^3.0.1",
-    "three": "^0.185.1"
+    "sirv": "^3.0.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react-swc": "^3.8.0",

@@ -1,109 +1,403 @@
-import { useEffect, useState } from "react";
-import { Toaster } from "react-hot-toast";
+import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { Seo } from "./components/Seo.jsx";
-import { Navbar, BottomNav } from "./components/Nav/Navbar.jsx";
-import { ScrollProgress } from "./components/Nav/ScrollProgress.jsx";
-import { HeroSection } from "./components/Hero/HeroSection.jsx";
-import { ImpactStrip, MetricsSection } from "./components/Metrics/MetricsSection.jsx";
-import { ProjectsSection } from "./components/Projects/ProjectsSection.jsx";
-import { SkillsSection } from "./components/Skills/SkillsSection.jsx";
-import { ExperienceSection } from "./components/Experience/ExperienceSection.jsx";
-import { PublicationsSection } from "./components/Publications/PublicationsSection.jsx";
-import { ContactSection } from "./components/Contact/ContactSection.jsx";
-import { bootOptionalGa, startPulse } from "./utils/analytics.js";
+import { SITE, RESUME_PDF } from "./data/site.js";
+import { projects, PROJECT_FILTERS } from "./data/projects.js";
+import { jobs, awards, publications } from "./data/experience.js";
+import { skillGroups } from "./data/skills.js";
 
-const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+const NAV = [
+  ["work", "Work"],
+  ["experience", "Experience"],
+  ["skills", "Skills"],
+  ["recognition", "Recognition"],
+  ["contact", "Contact"],
+];
 
-export default function App() {
-  const [ready, setReady] = useState(false);
-  const [egg, setEgg] = useState(false);
+const HERO_STATS = [
+  { n: "₹2.47M", l: "annual infra savings" },
+  { n: "60%", l: "lower P99 latency" },
+  { n: "10K+", l: "concurrent live sessions" },
+  { n: "4+ yrs", l: "FinTech & marketplaces" },
+];
 
-  useEffect(() => {
-    const pulse = startPulse();
-    bootOptionalGa();
-    return () => pulse.stop();
-  }, []);
-
-  useEffect(() => {
-    const t = requestAnimationFrame(() => setReady(true));
-    let buf = [];
-    const onKey = (e) => {
-      buf = [...buf, e.key].slice(-KONAMI.length);
-      if (buf.join() === KONAMI.join() || e.key === "`") setEgg((v) => !v);
-      if (e.key === "Escape") setEgg(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      cancelAnimationFrame(t);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
-  const year = new Date().getFullYear();
-
+function Arrow() {
   return (
-    <div className={`page ${ready ? "is-ready" : ""}`}>
-      <Seo />
-      <Toaster
-        position="top-center"
-        containerStyle={{ zIndex: 400, top: 72 }}
-        toastOptions={{
-          style: { background: "#0e151d", color: "#f2f5f8", border: "1px solid rgba(242,245,248,.12)" },
-        }}
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((e) => e.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  });
+}
+
+function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return (
+    <header className={`hdr ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+      <div className="wrap hdr-in">
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          <span className="brand-mark">MS</span>
+          <span className="brand-name">Mayank Saxena</span>
+        </a>
+        <nav className="nav" aria-label="Primary">
+          {NAV.map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <a className="btn btn-sm" href={RESUME_PDF} target="_blank" rel="noreferrer">
+            Résumé
+          </a>
+        </nav>
+        <button className="menu" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <span />
+          <span />
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero wrap" id="top">
+      <p className="status reveal">
+        <span className="dot" /> Open to senior backend &amp; platform roles
+      </p>
+      <h1 className="hero-title reveal">
+        I build backend systems that stay <em>fast</em>, <em>private</em> and <em>cheap to run</em> — at scale.
+      </h1>
+      <p className="hero-sub reveal">
+        Hi, I'm Mayank — {SITE.title} at <strong>Paytm Lending</strong>. I design event-driven services in Go,
+        Kafka and Redis, and ship production AI agents that people can actually trust.
+      </p>
+      <div className="hero-cta reveal">
+        <a className="btn btn-primary" href="#work">
+          See selected work <Arrow />
+        </a>
+        <a className="btn" href={`mailto:${SITE.email}`}>
+          Get in touch
+        </a>
+        <a className="link" href={RESUME_PDF} target="_blank" rel="noreferrer">
+          Download résumé
+        </a>
+      </div>
+      <dl className="stats reveal">
+        {HERO_STATS.map((s) => (
+          <div key={s.l} className="stat">
+            <dt>{s.n}</dt>
+            <dd>{s.l}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function SectionHead({ id, kicker, title, intro }) {
+  return (
+    <div className="shead reveal" id={id}>
+      <p className="kicker">{kicker}</p>
+      <h2>{title}</h2>
+      {intro && <p className="intro">{intro}</p>}
+    </div>
+  );
+}
+
+function Project({ p, i }) {
+  const stack = Object.values(p.stackGroups || {}).flat().slice(0, 7);
+  const hasDetail = p.problem || p.approach || p.tradeoffs?.length || p.snippet;
+  return (
+    <article className="proj reveal">
+      <div className="proj-meta">
+        <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
+        <span>{p.label}</span>
+      </div>
+      <div className="proj-body">
+        <h3>{p.title}</h3>
+        <p className="proj-kicker">{p.kicker}</p>
+        <p className="proj-sum">{p.summary}</p>
+        <ul className="proj-impact">
+          {p.impact.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <ul className="tags">
+          {stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+        {hasDetail && (
+          <details className="case">
+            <summary>
+              Read the case study <Arrow />
+            </summary>
+            <div className="case-in">
+              {p.problem && (
+                <div>
+                  <h4>Problem</h4>
+                  <p>{p.problem}</p>
+                </div>
+              )}
+              {p.approach && (
+                <div>
+                  <h4>Approach</h4>
+                  <p>{p.approach}</p>
+                </div>
+              )}
+              {p.tradeoffs?.length > 0 && (
+                <div>
+                  <h4>Trade-offs</h4>
+                  {p.tradeoffs.map((t) => (
+                    <p key={t.q}>
+                      <strong>{t.q}</strong> {t.a}
+                    </p>
+                  ))}
+                </div>
+              )}
+              {p.snippet && (
+                <div>
+                  <h4>
+                    {p.snippet.title} <span className="muted">· {p.snippet.language}</span>
+                  </h4>
+                  <pre>
+                    <code>{p.snippet.code}</code>
+                  </pre>
+                </div>
+              )}
+            </div>
+          </details>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Work() {
+  const [filter, setFilter] = useState("All");
+  const list = useMemo(
+    () => (filter === "All" ? projects : projects.filter((p) => p.filter.includes(filter))),
+    [filter]
+  );
+  return (
+    <section className="section wrap">
+      <SectionHead
+        id="work"
+        kicker="Selected work"
+        title="Systems I've designed and shipped"
+        intro="Production systems from Paytm and IndiaMART, plus a few personal builds. Each one has a short case study with the problem, the design, and the trade-offs."
       />
-      <a className="skip" href="#work">
-        Skip to work
-      </a>
-      <div className="grain" aria-hidden="true" />
-      <ScrollProgress />
-      <Navbar />
-      <HeroSection />
-      <ImpactStrip />
+      <div className="filters reveal" role="tablist" aria-label="Filter projects">
+        {PROJECT_FILTERS.map((f) => (
+          <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>
+            {f}
+          </button>
+        ))}
+      </div>
+      <div className="projs">
+        {list.map((p, i) => (
+          <Project key={p.id} p={p} i={i} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
-      <section className="section wrap about-block">
-        <div className="section-kicker">About</div>
-        <h2 className="section-title">I make high-traffic systems feel instant.</h2>
-        <p className="lead">
-          Over 4+ years at Paytm Lending and IndiaMART, I take messy backends and make them faster, cheaper, and safer
-          for the people who use them. Employee of the Year. Two IEEE papers. ₹2.47M saved in a year. If you like
-          diagrams and trade-offs, the work below is for you — if you just want proof, start with the numbers.
-        </p>
-        <p className="lead" style={{ marginTop: "1rem" }}>
-          Day to day: Go, NestJS, Kafka, Redis, Kubernetes, and production AI agents (LangGraph, MCP, Cloud Agents).
-        </p>
-      </section>
+function Experience() {
+  return (
+    <section className="section wrap">
+      <SectionHead id="experience" kicker="Experience" title="Where I've worked" />
+      <ol className="jobs">
+        {jobs.map((j) => (
+          <li key={j.id} className="job reveal">
+            <div className="job-side">
+              <p className="job-time">{j.time}</p>
+              <p className="job-org">{j.org}</p>
+            </div>
+            <div className="job-main">
+              <h3>{j.role}</h3>
+              <p className="job-scope">{j.scope}</p>
+              <ul className="job-list">
+                {j.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="job-metrics">
+                {j.metrics.map((m) => (
+                  <div key={m.l}>
+                    <strong>{m.n}</strong>
+                    <span>{m.l}</span>
+                  </div>
+                ))}
+              </div>
+              <ul className="tags">
+                {j.stack.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        <li className="job reveal">
+          <div className="job-side">
+            <p className="job-time">2018 – 2022</p>
+            <p className="job-org">University of Allahabad</p>
+          </div>
+          <div className="job-main">
+            <h3>B.Tech, Computer Science &amp; Engineering</h3>
+            <p className="job-scope">CGPA 9.22 / 10 · two IEEE publications</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  );
+}
 
-      <ProjectsSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <MetricsSection />
-      <PublicationsSection />
-      <ContactSection />
+function Skills() {
+  return (
+    <section className="section wrap">
+      <SectionHead id="skills" kicker="Toolkit" title="What I work with" />
+      <div className="skills">
+        {skillGroups.map((g) => (
+          <div key={g.title} className="skill reveal">
+            <h3>{g.title}</h3>
+            <p>{g.items.join(" · ")}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <span>© {year} Mayank Saxena</span>
-          <a href="https://1xlblaze.github.io/mayank-saxena.github.io/">Portfolio</a>
+function Recognition() {
+  return (
+    <section className="section wrap">
+      <SectionHead id="recognition" kicker="Recognition" title="Awards, papers & talks" />
+      <div className="recog">
+        <div className="reveal">
+          <h3 className="sub">Awards</h3>
+          <ul className="awards">
+            {awards.map((a) => (
+              <li key={a.date + a.title} className={a.highlight ? "hl" : ""}>
+                <span>{a.title}</span>
+                <span className="muted">{a.date}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </footer>
-      <BottomNav />
+        <div className="reveal">
+          <h3 className="sub">Publications &amp; talks</h3>
+          <ul className="pubs">
+            {publications.map((p) => (
+              <li key={p.title}>
+                <p className="pub-venue">
+                  {p.venue}
+                </p>
+                <p className="pub-title">{p.title}</p>
+                <p className="muted">{p.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      {egg && (
-        <div className="egg" role="dialog" aria-label="Hidden terminal">
-          <pre>{`mayank@lending:~$ whoami
-backend architect · agentic systems
-$ systems --owned
-nexus  bff  lead-assist  gatekeeper  reconops  funnel-recon  buyleads
-$ impact
-₹2.47M saved · 60% p99 ↓ · 10K+ sse · 0% delay
-$ echo "hire him"
-hire him`}</pre>
-          <button type="button" className="btn btn-ghost btn-small" onClick={() => setEgg(false)}>
-            exit
+function Contact() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${SITE.email}`;
+    }
+  };
+  return (
+    <section className="contact wrap" id="contact">
+      <div className="contact-card reveal">
+        <p className="kicker">Contact</p>
+        <h2>
+          Have a hard backend problem? <em>Let's talk.</em>
+        </h2>
+        <p className="intro">
+          I'm open to senior backend, platform and applied-AI roles. The fastest way to reach me is email — I reply
+          within a day.
+        </p>
+        <div className="hero-cta">
+          <a className="btn btn-primary" href={`mailto:${SITE.email}`}>
+            {SITE.email}
+          </a>
+          <button className="btn" onClick={copy}>
+            {copied ? "Copied ✓" : "Copy email"}
           </button>
         </div>
-      )}
-    </div>
+        <ul className="socials">
+          <li>
+            <a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </li>
+          <li>
+            <a href={SITE.github} target="_blank" rel="noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a href={RESUME_PDF} target="_blank" rel="noreferrer">Résumé (PDF)</a>
+          </li>
+          <li className="muted">{SITE.location}</li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  useReveal();
+  return (
+    <>
+      <Seo />
+      <a className="skip" href="#work">Skip to work</a>
+      <Header />
+      <main>
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <Recognition />
+        <Contact />
+      </main>
+      <footer className="foot wrap">
+        <span>© {new Date().getFullYear()} Mayank Saxena</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </>
   );
 }
