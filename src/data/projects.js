@@ -4,24 +4,22 @@ const GH = "https://github.com/1xlblaze/";
 
 export const projects = [
   {
-    id: "agentguard",
-    filter: ["New", "Personal", "Agentic AI"],
+    id: "aviora",
+    filter: ["New", "Personal"],
     isNew: true,
     label: "Personal · 2026",
-    title: "AgentGuard — Control Plane for AI Coding Agents",
-    kicker: "Give agents autonomy without giving up production safety",
+    title: "A Silver Chapter — End-to-End Jewellery E-commerce",
+    kicker: "Complete D2C store, from storefront to checkout, live at asilverchapter.com",
     summary:
-      "Every pull request an AI agent opens is analysed for blast radius and risk, fixed in a sandboxed agent loop, verified with evidence, preview-deployed, and only auto-shipped when policy allows — with an immutable certificate for each release.",
+      "A gallery-style storefront for 925 silver demi-fine jewellery: parallax hero, filterable atelier, cinematic product pages, cart drawer and an Indian checkout flow with COD and UPI offers.",
     impact: [
-      "Go API + worker + analyzer services, Postgres + Redis, Next.js console",
-      "Deterministic risk analysis first; the LLM only advises, policy decides",
-      "Signed GitHub webhooks with delivery idempotency",
+      "Fully working end to end: browse → filter → product page → cart → checkout → order confirmation",
+      "Prisma data model, seeded catalogue and backend API routes behind the UI",
+      "Live in production on a custom domain (Vercel), with resilient image fallbacks",
     ],
-    approach:
-      "A GitHub webhook creates an analysis job. The worker builds a dependency graph to score blast radius, adds LLM advisory findings, runs a sandboxed fix loop, collects verification evidence, then a policy engine chooses block / preview / auto-deploy and issues a certificate.",
-    stackGroups: { Backend: ["Go", "PostgreSQL", "Redis"], Web: ["Next.js"], Infra: ["Docker", "Supabase", "Vercel"] },
-    demo: "https://agentguard-web.vercel.app",
-    repo: GH + "Agnet",
+    stackGroups: { Web: ["React 19", "Next.js", "Tailwind", "Framer Motion"], Data: ["Prisma", "PostgreSQL"] },
+    demo: "https://asilverchapter.com",
+    repo: GH + "aviora-jewellers",
   },
   {
     id: "gofoundry",
@@ -58,60 +56,6 @@ export const projects = [
     stackGroups: { Data: ["Python", "Supabase"], Web: ["Next.js"], Extras: ["Apify", "Chrome extension"] },
     demo: "https://jobwire.vercel.app",
     repo: GH + "jobwire",
-  },
-  {
-    id: "campus-clash",
-    filter: ["New", "Personal"],
-    isNew: true,
-    label: "Personal · 2026",
-    title: "Campus Clash — Mobile Board-Game Hub",
-    kicker: "Play anywhere. Challenge everyone.",
-    summary:
-      "Ludo, Snakes & Ladders and Campus Monopoly in the browser — play against the CPU instantly with no signup, then challenge friends and climb campus leaderboards.",
-    impact: [
-      "Scores verified on the server via Supabase RPC + row-level security",
-      "Guest play first; accounts link earlier rounds after sign-in",
-      "Mobile-first UI built for repeat play",
-    ],
-    stackGroups: { Web: ["Next.js", "TypeScript", "Tailwind"], Backend: ["Supabase", "PostgreSQL"] },
-    demo: "https://campus-clash-five.vercel.app",
-    repo: GH + "Campus-Clash",
-  },
-  {
-    id: "aviora",
-    filter: ["New", "Personal"],
-    isNew: true,
-    label: "Personal · 2026",
-    title: "Aviora — Demi-Fine Jewellery Storefront",
-    kicker: "Editorial D2C e-commerce, live on a custom domain",
-    summary:
-      "A gallery-style storefront for 925 silver demi-fine jewellery: parallax hero, filterable atelier, cinematic product pages, cart drawer and an Indian checkout flow with COD and UPI offers.",
-    impact: [
-      "Prisma data model with seeded catalogue and API routes",
-      "Resilient image system with generated fallbacks",
-      "Deployed on Vercel at asilverchapter.com",
-    ],
-    stackGroups: { Web: ["React 19", "Next.js", "Tailwind", "Framer Motion"], Data: ["Prisma", "PostgreSQL"] },
-    demo: "https://asilverchapter.com",
-    repo: GH + "aviora-jewellers",
-  },
-  {
-    id: "beltforge",
-    filter: ["New", "Personal"],
-    isNew: true,
-    label: "Personal · 2026",
-    title: "BeltForge Export — B2B Wholesale with 3D Viewer",
-    kicker: "Export ordering with landed-cost quotes",
-    summary:
-      "A wholesale store for international belt buyers, with an explodable 3D product viewer, minimum-order-quantity cart, landed-cost quotes from a Go service, and inquiry-based checkout.",
-    impact: [
-      "Interactive exploded 3D view built with React Three Fiber",
-      "Go export-quote service for duties, freight and landed cost",
-      "MOQ-aware cart and inquiry checkout",
-    ],
-    stackGroups: { Web: ["Next.js", "React Three Fiber", "shadcn/ui"], Backend: ["Go", "Supabase"] },
-    demo: "https://workspace-rust-xi-72.vercel.app",
-    repo: GH + "beltforge-export",
   },
   {
     id: "nexus",
