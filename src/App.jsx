@@ -218,6 +218,8 @@ function Project({ p, i }) {
 
 function Work() {
   const [filter, setFilter] = useState("All");
+  const [expanded, setExpanded] = useState(false);
+  const LIMIT = 6;
   const list = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.filter.includes(filter))),
     [filter]
@@ -232,16 +234,30 @@ function Work() {
       />
       <div className="filters reveal" role="tablist" aria-label="Filter projects">
         {PROJECT_FILTERS.map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>
+          <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? "on" : ""} onClick={() => { setFilter(f); setExpanded(false); }}>
             {f}
           </button>
         ))}
       </div>
       <div className="projs">
-        {list.map((p, i) => (
+        {(expanded ? list : list.slice(0, LIMIT)).map((p, i) => (
           <Project key={p.id} p={p} i={i} />
         ))}
       </div>
+      {list.length > LIMIT && (
+        <div className="more">
+          <button
+            className="btn"
+            aria-expanded={expanded}
+            onClick={() => {
+              if (expanded) document.getElementById("work")?.scrollIntoView();
+              setExpanded((v) => !v);
+            }}
+          >
+            {expanded ? "Show fewer projects" : `Show ${list.length - LIMIT} more projects`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

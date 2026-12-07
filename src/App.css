@@ -807,3 +807,8 @@ h2 em {
 .btn-sm.btn-primary {
   color: var(--bg);
 }
+.more {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
