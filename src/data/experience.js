@@ -9,7 +9,7 @@ export const jobs = [
     stack: ["Go", "NestJS", "Kafka", "Redis", "MongoDB", "LangGraph", "FastAPI", "Kubernetes"],
     bullets: [
       "Lead Assist + Go SSE — 10K+ sessions, 60% latency cut, 22% fewer drop-offs with Redis gate + PII masking.",
-      "Workflow Nexus — config-driven FSM so new lenders and products ship without code deploys.",
+      "Loan Journey Engine (Workflow Nexus) — new lenders and loan products launch by configuration, with no code release.",
       "lending-bff-fe — journey orchestration and schema-driven UI across 15+ backend services.",
       "AI PR Gatekeeper and ReconOps — safer merges, trustworthy daily recon with HITL before side effects.",
     ],

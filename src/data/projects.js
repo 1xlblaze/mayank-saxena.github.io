@@ -64,18 +64,18 @@ export const projects = [
     featured: true,
     accent: "teal",
     label: "Paytm Lending · Core",
-    title: "Workflow Nexus",
-    kicker: "Central FSM orchestrator",
+    title: "Loan Journey Engine (Workflow Nexus)",
+    kicker: "Launch new loan products without writing new code",
     summary:
-      "Go-based, config-driven finite-state orchestration for the full loan lifecycle — new products and lenders ship as configuration, not deploys.",
+      "Every loan goes through many steps — application, KYC, credit check, approval, disbursal. I built the central engine that moves each customer through those steps. Adding a new lender or loan product is now a settings change instead of weeks of coding and releases.",
     problem:
       "Each lending product grew its own state machine. Adding a lender meant code, review, and a release train for journeys that were 90% the same.",
     approach:
       "One Go service owns HTTP + async ingress (Kafka / SQS). FSM schemas live in a document store; Redis caches hot paths; PostgreSQL holds durable lead state. Hard/soft reset recovers stuck leads without operator folklore.",
     impact: [
-      "New lenders via config, not code deploys",
-      "Central state machine across LOC, EMI, post-onboarding",
-      "120+ journey stages mapped to frontend contracts",
+      "New lenders and loan products go live by configuration — no code release needed",
+      "One engine now runs credit lines, EMI loans and post-onboarding journeys",
+      "Tracks 120+ steps of the customer's loan journey and recovers stuck applications safely",
     ],
     tradeoffs: [
       {

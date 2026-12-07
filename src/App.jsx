@@ -32,9 +32,8 @@ function Arrow() {
 
 function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((e) => e.classList.add("in"));
+      document.querySelectorAll(".reveal").forEach((e) => e.classList.add("in"));
       return;
     }
     const io = new IntersectionObserver(
@@ -47,9 +46,16 @@ function useReveal() {
         }),
       { rootMargin: "0px 0px -8% 0px" }
     );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  });
+    const scan = () => document.querySelectorAll(".reveal:not(.in)").forEach((e) => io.observe(e));
+    scan();
+    // Cards added later (e.g. "Show more", filters) must be observed too, or they stay invisible.
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
 }
 
 function Header() {
